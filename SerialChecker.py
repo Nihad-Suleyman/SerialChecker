@@ -1,5 +1,5 @@
 import sys
-
+from collections import deque
 
 def main():
     operations = []
@@ -37,6 +37,25 @@ def main():
                     if t2 not in graph[t1]:
                         graph[t1].add(t2)
                         indegree[t2] += 1
+
+    queue = deque(
+        t for t in range(transaction_count)
+        if indegree[t] == 0
+    )
+
+    processed = 0
+
+    while queue:
+        t = queue.popleft()
+        processed += 1
+
+        for neighbor in graph[t]:
+            indegree[neighbor] -= 1
+
+            if indegree[neighbor] == 0:
+                queue.append(neighbor)
+
+    print(int(processed == transaction_count))
 
 if __name__ == '__main__':
     main()
